@@ -521,11 +521,34 @@
         .expert.wide .pad { padding: 22px; }
         .dims { grid-template-columns: 1fr 1fr; }
         .book-main, .book-side { padding: 22px 18px; }
+        /* Keep the nowrap chip rows from widening the grid column past
+           the card (which would let focus scroll the card sideways). */
+        .book-grid { grid-template-columns: minmax(0, 1fr); }
+        .book-main, .book-side { min-width: 0; }
         .bstep-head .hint { display: none; }
-        .date-row { grid-template-columns: repeat(3, 1fr); }
         .date-chip .dnum { font-size: 1.2rem; }
-        .time-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
         .chip { padding: 9px 14px; }
+        /* Booking pickers become one swipeable row each, bleeding to the
+           card edges; the right-edge fade signals more chips off-screen. */
+        .chip-row, .date-row, .time-grid {
+          display: flex; flex-wrap: nowrap; gap: 9px;
+          margin: 0 -18px; padding: 2px 18px;
+          overflow-x: auto; overflow-y: hidden;
+          scroll-snap-type: x proximity; scroll-padding-left: 18px;
+          overscroll-behavior-x: contain;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 38px), transparent 100%);
+          mask-image: linear-gradient(to right, #000 calc(100% - 38px), transparent 100%);
+        }
+        .chip-row::-webkit-scrollbar, .date-row::-webkit-scrollbar, .time-grid::-webkit-scrollbar { display: none; }
+        .chip-row .chip, .date-row .chip, .time-grid .chip {
+          flex: none; white-space: nowrap; min-height: 44px;
+          scroll-snap-align: start;
+        }
+        .chip-row .chip:last-child, .date-row .chip:last-child, .time-grid .chip:last-child { margin-right: 18px; }
+        .date-row .date-chip { flex-basis: 72px; }
+        .time-grid .time-chip { flex-basis: 92px; }
         .info-list li { grid-template-columns: 92px 1fr; }
         .step { padding: 18px 2px; }
         .foot { flex-direction: column; gap: 8px; }
